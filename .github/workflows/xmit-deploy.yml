@@ -1,0 +1,28 @@
+name: Deploy to xmit
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-xmit
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npx --yes @xmit.co/xmit@0.5.2-0 monospace.000000076.xyz@268 _site
+        env:
+          XMIT_KEY: ${{ secrets.XMIT_KEY }}
