@@ -4,12 +4,13 @@
   "description": "A starter 11ty monospace paper develop by adam dj brett.",
   "type": "module",
   "scripts": {
-    "build": "npx @11ty/eleventy",
-    "build-nocolor": "cross-env NODE_DISABLE_COLORS=1 npx @11ty/eleventy",
-    "start": "npx @11ty/eleventy --serve --quiet",
-    "debug": "cross-env DEBUG=Eleventy* npx @11ty/eleventy",
-    "debugstart": "cross-env DEBUG=Eleventy* npx @11ty/eleventy --serve --quiet",
-    "benchmark": "cross-env DEBUG=Eleventy:Benchmark* npx @11ty/eleventy"
+    "build": "eleventy",
+    "build-nocolor": "cross-env NODE_DISABLE_COLORS=1 eleventy",
+    "start": "npm run dev",
+    "debug": "cross-env DEBUG=Eleventy* eleventy",
+    "debugstart": "cross-env DEBUG=Eleventy* eleventy --serve --quiet",
+    "benchmark": "cross-env DEBUG=Eleventy:Benchmark* eleventy",
+    "dev": "eleventy --quiet --serve --port=8080"
   },
   "repository": {
     "type": "git",
